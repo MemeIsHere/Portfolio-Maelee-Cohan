@@ -216,6 +216,48 @@
         /* Showcase the single dark fantasy photograph without cropping. */
         .single-photo { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin-left: auto; margin-right: auto; }
 
+
+        /* Click-to-enlarge viewer for Childhood & Imagination */
+        #childhood .photo-frame img:not([hidden]) { cursor: zoom-in; }
+        #childhood .photo-frame img:focus-visible {
+            outline: 3px solid var(--deep-pink);
+            outline-offset: -4px;
+        }
+        .photo-zoom-hint { color: var(--deep-pink); font-size: 14px; }
+        #photo-viewer {
+            width: min(850px, calc(100% - 28px));
+            max-height: calc(100% - 28px);
+            padding: 16px;
+            border: 1px solid var(--pink-border);
+            border-radius: 14px;
+            background: var(--white);
+            color: var(--deep-pink);
+            overflow: auto;
+        }
+        #photo-viewer::backdrop { background: rgba(30, 20, 26, .82); }
+        .viewer-toolbar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+        .viewer-close {
+            border: 1px solid var(--pink-border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            background: var(--pink-light);
+            color: var(--deep-pink);
+            font: inherit;
+            cursor: pointer;
+        }
+        .viewer-close:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 2px; }
+        #viewer-image {
+            display: block;
+            width: 100%;
+            max-width: 800px;
+            max-height: 72vh;
+            height: auto;
+            object-fit: contain;
+            margin: auto;
+        }
+        #viewer-caption { text-align: center; margin: 8px 0 0; }
+        body.viewer-open { overflow: hidden; }
+
     </style>
 </head>
 <body>
@@ -240,6 +282,7 @@
             <h2>Childhood &amp; Imagination</h2>
             <p>A photographic exploration of childhood wonder, blending everyday objects with imaginative fantasy through digital compositing.</p>
             <div class="tags"><span>Digital photography</span><span>Photoshop</span><span>Visual storytelling</span></div>
+            <p class="photo-zoom-hint">Click any photograph to view it in a larger size.</p>
             <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
             <div class="gallery">
                 <figure>
@@ -301,5 +344,59 @@
         <p>UX/UI Design &amp; Photography</p>
         <p><a href="index.html">BSN Case Study</a> &nbsp;·&nbsp; <a href="photography.html">Photography</a> &nbsp;·&nbsp; <a href="about.html">About Me</a></p>
     </footer>
+
+    <!-- Enlarged photograph viewer -->
+    <dialog id="photo-viewer" aria-label="Enlarged photograph">
+        <div class="viewer-toolbar">
+            <button type="button" class="viewer-close" autofocus aria-label="Close enlarged photograph">Close &times;</button>
+        </div>
+        <figure>
+            <img id="viewer-image" alt="">
+            <figcaption id="viewer-caption"></figcaption>
+        </figure>
+    </dialog>
+    <script>
+        const viewer = document.getElementById('photo-viewer');
+        const viewerImage = document.getElementById('viewer-image');
+        const viewerCaption = document.getElementById('viewer-caption');
+        let lastPhoto = null;
+
+        function openPhoto(photo) {
+            if (photo.hidden || viewer.open) return;
+            lastPhoto = photo;
+            viewerImage.src = photo.currentSrc || photo.src;
+            viewerImage.alt = photo.alt;
+            viewerCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+            viewer.showModal();
+            document.body.classList.add('viewer-open');
+        }
+
+        document.querySelectorAll('#childhood .photo-frame img').forEach(photo => {
+            photo.tabIndex = 0;
+            photo.setAttribute('role', 'button');
+            photo.setAttribute('aria-label', 'Enlarge ' + photo.alt);
+            photo.setAttribute('aria-haspopup', 'dialog');
+            photo.addEventListener('click', () => openPhoto(photo));
+            photo.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openPhoto(photo);
+                }
+            });
+        });
+        viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+        viewer.addEventListener('click', event => {
+            if (event.target === viewer) {
+                const rect = viewer.getBoundingClientRect();
+                if (event.clientX < rect.left || event.clientX > rect.right ||
+                    event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+            }
+        });
+        viewer.addEventListener('close', () => {
+            document.body.classList.remove('viewer-open');
+            if (lastPhoto) lastPhoto.focus({preventScroll: true});
+        });
+    </script>
+
 </body>
 </html>
