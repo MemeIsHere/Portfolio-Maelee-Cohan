@@ -213,6 +213,9 @@
             .about-grid { grid-template-columns: 1fr; gap: 25px; }
         }
 
+        /* Showcase the single dark fantasy photograph without cropping. */
+        .single-photo { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin-left: auto; margin-right: auto; }
+
     </style>
 </head>
 <body>
@@ -229,7 +232,7 @@
     <header class="page-hero">
         <p class="eyebrow">Selected creative work</p>
         <h1>Through My Lens</h1>
-        <p>Exploring imagination, light, movement and visual storytelling through photography.</p>
+        <p>Exploring childhood wonder, dark fantasy and visual storytelling through photography.</p>
     </header>
     <main>
         <section class="collection" id="childhood">
@@ -277,57 +280,18 @@
                 </figure>
             </div>
         </section>
-        <section class="collection" id="movement">
+        <section class="collection" id="dark-fantasy">
             <p class="section-number">COLLECTION 02</p>
-            <h2>Color &amp; Movement</h2>
-            <p>An exploration of light, color and motion using slow shutter speeds and experimental photography.</p>
-            <div class="tags"><span>Slow shutter</span><span>Light painting</span><span>Composition</span></div>
-            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
-            <div class="gallery">
+            <h2>Dark Fantasy</h2>
+            <p>An exploration of the mysterious side of imagination, bringing together fantasy, atmosphere and visual storytelling.</p>
+            <div class="tags"><span>Dark fantasy</span><span>Photography</span><span>Visual storytelling</span></div>
+            <!-- Upload your photograph to images/dark-fantasy.jpg and edit the caption as desired. -->
+            <div class="gallery single-photo">
                 <figure>
                     <div class="photo-frame">
-                        <img src="images/movement-1.jpg" alt="Color and movement 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/movement-1.jpg</span></div>
-                    </div><figcaption>Color and movement 1</figcaption>
-                </figure>
-                <figure>
-                    <div class="photo-frame">
-                        <img src="images/movement-2.jpg" alt="Color and movement 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/movement-2.jpg</span></div>
-                    </div><figcaption>Color and movement 2</figcaption>
-                </figure>
-                <figure>
-                    <div class="photo-frame">
-                        <img src="images/movement-3.jpg" alt="Color and movement 3" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/movement-3.jpg</span></div>
-                    </div><figcaption>Color and movement 3</figcaption>
-                </figure>
-                <figure>
-                    <div class="photo-frame">
-                        <img src="images/movement-4.jpg" alt="Color and movement 4" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/movement-4.jpg</span></div>
-                    </div><figcaption>Color and movement 4</figcaption>
-                </figure>
-            </div>
-        </section>
-        <section class="collection" id="collage">
-            <p class="section-number">COLLECTION 03</p>
-            <h2>Photographic Collage</h2>
-            <p>An exploration of image juxtaposition and layering, inspired by photographic collage.</p>
-            <div class="tags"><span>Image layering</span><span>Photoshop</span><span>Composition</span></div>
-            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
-            <div class="gallery">
-                <figure>
-                    <div class="photo-frame">
-                        <img src="images/collage-1.jpg" alt="Photographic collage 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/collage-1.jpg</span></div>
-                    </div><figcaption>Photographic collage 1</figcaption>
-                </figure>
-                <figure>
-                    <div class="photo-frame">
-                        <img src="images/collage-2.jpg" alt="Photographic collage 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
-                        <div class="photo-empty">Your photograph<span>images/collage-2.jpg</span></div>
-                    </div><figcaption>Photographic collage 2</figcaption>
+                        <img src="images/dark-fantasy.jpg" alt="Dark fantasy artwork" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your dark fantasy photograph<span>images/dark-fantasy.jpg</span></div>
+                    </div><figcaption>Dark Fantasy</figcaption>
                 </figure>
             </div>
         </section>
