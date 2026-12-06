@@ -174,484 +174,200 @@
             }
         }
 
-    </style>
-</head>
+    
+        /* Shared portfolio navigation and additional pages */
+        nav { display: block; padding: 0 8%; }
+        .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+        .site-brand { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--deep-pink); }
+        .page-links, .section-links { display: flex; align-items: center; gap: 20px; }
+        .page-links { flex-wrap: wrap; gap: 8px 22px; }
+        .page-links a { font-weight: 600; padding: 3px 0; border-bottom: 2px solid transparent; }
+        .page-links a[aria-current="page"] { color: var(--deep-pink); border-bottom-color: var(--pink); }
+        .section-links { border-top: 1px solid var(--pink-border); overflow-x: auto; white-space: nowrap; padding: 11px 0; gap: 18px; }
+        .section-links a { font-size: 13px; }
+        a:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 3px; }
+        .page-hero { background: var(--gray); color: var(--deep-pink); padding: 75px 8%; }
+        .page-hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.1; margin: 12px 0 20px; }
+        .eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; }
+        .page-hero p { max-width: 650px; }
+        .collection h2 { margin: 8px 0 14px; }
+        .collection > p { max-width: 740px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 24px; margin-top: 28px; }
+        figure { margin: 0; min-width: 0; }
+        .photo-frame { background: var(--pink-light); border-radius: 12px; overflow: hidden; }
+        .photo-frame img { display: block; width: 100%; height: auto; }
+        .photo-frame img[hidden], .photo-empty[hidden] { display: none; }
+        .photo-empty { min-height: 210px; aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed #C99BB0; border-radius: 12px; padding: 16px; text-align: center; color: var(--deep-pink); }
+        .photo-empty span { font-size: 12px; overflow-wrap: anywhere; }
+        figcaption { padding: 10px 2px; font-size: 14px; color: var(--deep-pink); }
+        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+        .tags span { border: 1px solid var(--pink-border); background: white; border-radius: 30px; padding: 5px 13px; font-size: 13px; color: var(--deep-pink); }
+        .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; }
+        .portrait .photo-empty { aspect-ratio: 4/5; }
+        .about-grid h2 { margin-top: 0; }
+        .button-link { display: inline-block; background: var(--deep-pink); color: white; text-decoration: none; padding: 12px 22px; border-radius: 7px; margin: 8px 8px 0 0; }
+        footer a { color: white; text-underline-offset: 4px; }
+        @media (max-width: 600px) {
+            nav { padding: 0 16px; }
+            .site-nav { align-items: flex-start; flex-direction: column; gap: 5px; padding: 10px 0; }
+            .page-links { gap: 8px 18px; }
+            .section-links { padding: 8px 0; }
+            html { scroll-padding-top: 145px; }
+            .page-hero { padding: 48px 20px; }
+            .about-grid { grid-template-columns: 1fr; gap: 25px; }
+        }
 
-<body>
+
+        /* Sticky case study table of contents */
+        :root { --nav-height: 66px; --mobile-toc-height: 56px; }
+        html { scroll-padding-top: calc(var(--nav-height) + 18px); }
+        .case-layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); max-width: 1600px; margin: auto; align-items: start; }
+        .case-sidebar { position: sticky; top: calc(var(--nav-height) + 20px); padding: 24px 14px 24px 20px; align-self: start; }
+        .desktop-toc { background: var(--pink-light); border: 1px solid var(--pink-border); border-radius: 12px; padding: 18px 12px; max-height: calc(100vh - var(--nav-height) - 44px); overflow-y: auto; }
+        .toc-kicker { font-size: 11px; letter-spacing: 2px; color: var(--deep-pink); font-weight: 700; margin: 0 8px 4px; }
+        .toc-title { font-size: 20px; margin: 0 8px 16px; color: var(--deep-pink); }
+        .toc-links { display: grid; gap: 4px; }
+        .toc-links a { display: flex; align-items: baseline; gap: 9px; padding: 10px 8px; border-radius: 7px; color: var(--black); font-size: 14px; line-height: 1.35; text-decoration: none; border-left: 3px solid transparent; }
+        .toc-number { color: var(--deep-pink); font-weight: 700; font-size: 12px; flex-shrink: 0; }
+        .toc-links a:hover, .toc-links a[aria-current="location"] { background: #EAD2DF; color: var(--deep-pink); border-left-color: var(--deep-pink); }
+        .toc-links a[aria-current="location"] { font-weight: 700; }
+        .back-top { display: block; margin: 14px 8px 0; padding-top: 12px; border-top: 1px solid var(--pink-border); text-decoration: none; color: var(--deep-pink); font-size: 13px; }
+        .mobile-toc { display: none; }
+        #case-content { min-width: 0; }
+        #case-content .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+        #case-content .hero { padding: 72px 6%; }
+        #case-content section { padding: 60px 6%; }
+        .section-pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--pink-border); }
+        .section-pager a { text-decoration: none; color: var(--deep-pink); background: white; border: 1px solid var(--pink-border); padding: 9px 15px; border-radius: 7px; font-weight: 600; font-size: 14px; }
+        .section-pager a:hover { background: var(--pink-light); }
+        @media (max-width: 820px) {
+            html { scroll-padding-top: calc(var(--nav-height) + var(--mobile-toc-height) + 14px); }
+            .case-layout { display: block; }
+            .case-sidebar { z-index: 90; top: var(--nav-height); padding: 0; background: var(--pink-light); border-bottom: 1px solid var(--pink-border); }
+            .desktop-toc { display: none; }
+            .mobile-toc { display: block; padding: 0 16px; }
+            .mobile-toc summary { cursor: pointer; min-height: 50px; padding: 12px 0; font-weight: 700; color: var(--deep-pink); }
+            .current-section { float: right; font-size: 12px; padding-top: 3px; }
+            .mobile-toc[open] { max-height: 60vh; overflow-y: auto; padding-bottom: 12px; }
+            #case-content section { padding: 40px 20px; }
+            #case-content .hero { padding: 48px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    
+        /* Compact case study layout */
+        #case-content .hero { padding: 48px 6%; background: linear-gradient(120deg,#F2E7EC,#F8EFF3); color: var(--deep-pink); }
+        #case-content .hero h1 { font-size: clamp(38px,6vw,70px); line-height: 1.06; letter-spacing: -2px; }
+        #case-content .hero h2 { font-size: clamp(21px,3vw,30px); margin: 12px 0; }
+        #case-content .hero p { max-width: 65ch; }
+        #case-content section { padding: 38px 6%; border-bottom: 1px solid var(--pink-border); }
+        #case-content h2 { margin: 5px 0 16px; font-size: clamp(26px,3vw,36px); letter-spacing: -.7px; }
+        #case-content h3 { font-size: 17px; margin: 0 0 8px; line-height: 1.35; }
+        #case-content p { margin: 8px 0 14px; }
+        #case-content .section-number { font-size: 12px; margin: 0 0 6px; }
+        #case-content .grid { gap: 14px; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+        #case-content .card { padding: 16px; border-radius: 12px; }
+        #case-content .card p:last-child { margin-bottom: 0; }
+        #case-content .image-placeholder { min-height: 108px; padding: 15px; margin: 10px 0 0; border-width: 1px; }
+        .hero .photo-frame { margin-top: 20px; background: white; }
+        .hero .photo-empty { aspect-ratio: 3/1; min-height: 140px; }
+        .case-visual { margin: 14px 0 18px; }
+        .case-visual .photo-empty { min-height: 100px; aspect-ratio: 3/1; }
+        .case-visual figcaption { font-size: 13px; line-height: 1.45; }
+        .compact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; color: var(--deep-pink); }
+        .meta { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 18px 0; padding: 12px 0; border-top: 1px solid var(--pink-border); border-bottom: 1px solid var(--pink-border); }
+        .meta div { min-width: 110px; font-size: 14px; }
+        .meta strong { display: block; font-size: 12px; color: var(--deep-pink); }
+        #case-content .statement { background: var(--deep-pink); padding: 18px 20px; font-size: 19px; line-height: 1.5; margin: 16px 0; }
+        #case-content .statement p { margin: 5px 0 0; }
+        .feature { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:18px; border-top: 1px solid var(--pink-border); padding: 12px 0; }
+        .feature .case-visual { margin: 0; }
+        .feature .photo-empty { aspect-ratio: 2/1; }
+        .feature:last-of-type { border-bottom: 1px solid var(--pink-border); }
+        details.extra { border: 1px solid var(--pink-border); border-radius: 9px; padding: 12px 15px; margin: 16px 0; background: white; }
+        details.extra summary { cursor: pointer; font-weight: 700; color: var(--deep-pink); }
+        .section-pager { margin-top: 20px; padding-top: 14px; }
+        .legacy-anchor { display:block; height:0; }
+        #case-content .button-link { margin: 0 8px 0 0; }
+        @media(max-width:820px) { #case-content .hero, #case-content section { padding: 30px 20px; } }
+        @media(max-width:520px) { .feature { grid-template-columns: 1fr; gap:8px; } .hero .photo-empty { aspect-ratio: 2/1; } }
+</style></head><body>
 
     <!-- NAVIGATION -->
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#overview">01 Overview</a>
-        <a href="#research">02 Research</a>
-        <a href="#problem">03 Problem</a>
-        <a href="#ideation">04 Ideation</a>
-        <a href="#development">05 Development</a>
-        <a href="#testing">06 Testing</a>
-        <a href="#solution">07 Solution</a>
-        <a href="#reflection">08 Reflection</a>
-    </nav>
-
-
-    <!-- WEBSITE COVER -->
-
-    <header class="hero" id="home">
-
-        <p>4341 | UX/UI DESIGN CASE STUDY</p>
-
-        <!-- Insert BSN logo here -->
-
-        <h1>BSN SPORTS</h1>
-
-        <h2>A Better Fit for Every Athlete.</h2>
-
-        <p>
-            Redesigning the uniform sizing and ordering
-            experience for coaches, parents, and players.
-        </p>
-
-        <div class="image-placeholder">
-            Insert final BSN prototype mockup here
-        </div>
-
-    </header>
-
-
-    <!-- 01 PROJECT OVERVIEW -->
-
-    <section id="overview">
-
-        <p class="section-number">01 / INTRODUCTION</p>
-
-        <h2>Project Overview & My Role</h2>
-
-        <p>
-            Our team explored how to improve the sports
-            uniform ordering experience by addressing
-            sizing inconsistencies, incorrect orders,
-            and communication challenges.
-        </p>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Project Goal</h3>
-                <p>
-                    Improve sizing decisions and simplify
-                    uniform ordering and management.
-                </p>
+    <nav aria-label="Portfolio navigation">
+        <div class="site-nav">
+            <a class="site-brand" href="index.html">MY PORTFOLIO</a>
+            <div class="page-links">
+            <a href="index.html" aria-current="page">BSN Case Study</a>
+            <a href="photography.html">Photography</a>
+            <a href="about.html">About Me</a>
             </div>
-
-            <div class="card">
-                <h3>My Role</h3>
-                <p>[Describe your individual role here.]</p>
-            </div>
-
-            <div class="card">
-                <h3>Timeline</h3>
-                <p>Fall 2026</p>
-            </div>
-
-            <div class="card">
-                <h3>Tools</h3>
-                <p>Figma, FigJam, Lovable</p>
-            </div>
-
         </div>
-
-        <h3>Team Members</h3>
-
-        <p>[Insert your team members here.]</p>
-
-        <h3>Team Contributions</h3>
-
-        <p>[Explain what your team accomplished together.]</p>
-
-        <h3>My Individual Contributions</h3>
-
-        <p>[Explain the work you personally completed.]</p>
-
-        <h3>My Deliverables</h3>
-
-        <p>[List the deliverables you worked on.]</p>
-
-    </section>
-
-
-    <!-- 02 RESEARCH -->
-
-    <section id="research">
-
-        <p class="section-number">02 / DISCOVER</p>
-
-        <h2>Research & Discovery</h2>
-
-        <p>
-            Understanding the needs of the stakeholders
-            involved in sports uniform ordering.
-        </p>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Coaches</h3>
-                <p>Team management and sizing accuracy.</p>
-            </div>
-
-            <div class="card">
-                <h3>Parents</h3>
-                <p>Purchasing and payment confirmation.</p>
-            </div>
-
-            <div class="card">
-                <h3>Players</h3>
-                <p>Uniform comfort and proper sizing.</p>
-            </div>
-
-        </div>
-
-        <h3>Stakeholder Mapping</h3>
-
-        <div class="image-placeholder">
-            Insert stakeholder map
-        </div>
-
-        <h3>User Interviews</h3>
-
-        <div class="image-placeholder">
-            Insert interview questions and research
-        </div>
-
-        <h3>Research Analysis</h3>
-
-        <div class="image-placeholder">
-            Insert FigJam analysis and affinity mapping
-        </div>
-
-        <h3>Key Findings</h3>
-
-        <p>[Explain your actual research findings and
-            how they influenced your design.]</p>
-
-    </section>
-
-
-    <!-- 03 PROBLEM DEFINITION -->
-
-    <section id="problem">
-
-        <p class="section-number">03 / DEFINE</p>
-
-        <h2>Defining the Problem</h2>
-
-        <p>
-            Inconsistent sizing across brands and garment
-            styles can make selecting the correct uniform
-            difficult for coaches, parents, and players.
-        </p>
-
-        <div class="statement">
-
-            <strong>How Might We?</strong>
-
-            <p>
-                How might we improve uniform sizing
-                decisions while simplifying the ordering
-                experience?
-            </p>
-
-        </div>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Coach POV</h3>
-                <p>[Insert coach POV statement.]</p>
-            </div>
-
-            <div class="card">
-                <h3>Parent POV</h3>
-                <p>[Insert parent POV statement.]</p>
-            </div>
-
-            <div class="card">
-                <h3>Player POV</h3>
-                <p>[Insert player POV statement.]</p>
-            </div>
-
-        </div>
-
-        <h3>Evolved POV Statements</h3>
-
-        <div class="image-placeholder">
-            Insert original and revised POV statements
-        </div>
-
-    </section>
-
-
-    <!-- 04 IDEATION -->
-
-    <section id="ideation">
-
-        <p class="section-number">04 / IDEATE</p>
-
-        <h2>Ideation & Exploration</h2>
-
-        <p>
-            Our team explored different concepts and
-            potential solutions based on user needs.
-        </p>
-
-        <h3>Brainstorming</h3>
-
-        <div class="image-placeholder">
-            Insert brainstorming FigJam board
-        </div>
-
-        <h3>Concept Development</h3>
-
-        <div class="grid">
-
-            <div class="card">Size Comparison</div>
-
-            <div class="card">Coach Dashboard</div>
-
-            <div class="card">Player Sizing Profiles</div>
-
-            <div class="card">Reorder Management</div>
-
-            <div class="card">Payment Tracking</div>
-
-            <div class="card">3D Visualization Concept</div>
-
-        </div>
-
-        <h3>Concept Selection</h3>
-
-        <p>
-            [Explain which ideas were selected or removed,
-            and why your team made those decisions.]
-        </p>
-
-    </section>
-
-
-    <!-- 05 DESIGN DEVELOPMENT -->
-
-    <section id="development">
-
-        <p class="section-number">05 / DEVELOP</p>
-
-        <h2>Design Development</h2>
-
-        <h3>User Journeys & Task Flows</h3>
-
-        <div class="image-placeholder">
-            Insert user journey maps and task flows
-        </div>
-
-        <h3>Coach Experience</h3>
-
-        <div class="image-placeholder">
-            Insert coach wireframes
-        </div>
-
-        <p>[Explain the coach interface and design decisions.]</p>
-
-        <h3>Player Experience</h3>
-
-        <div class="image-placeholder">
-            Insert player wireframes
-        </div>
-
-        <p>[Explain the player interface and design decisions.]</p>
-
-        <h3>Parent Experience</h3>
-
-        <div class="image-placeholder">
-            Insert parent wireframes
-        </div>
-
-        <p>[Explain the parent interface and design decisions.]</p>
-
-        <h3>My Design Contributions</h3>
-
-        <p>[Identify the wireframes you personally worked on.]</p>
-
-    </section>
-
-
-    <!-- 06 TESTING AND ITERATIONS -->
-
-    <section id="testing">
-
-        <p class="section-number">06 / TEST & REFINE</p>
-
-        <h2>Testing & Design Iterations</h2>
-
-        <h3>Feedback & Usability Testing</h3>
-
-        <p>
-            [Describe actual testing, professor feedback,
-            and stakeholder feedback.]
-        </p>
-
-        <h3>Iteration 01: Size Comparison</h3>
-
-        <div class="grid">
-
-            <div>
-                <h3>Before</h3>
-
-                <div class="image-placeholder">
-                    Original 3D visualization wireframe
-                </div>
-            </div>
-
-            <div>
-                <h3>After</h3>
-
-                <div class="image-placeholder">
-                    Revised size comparison wireframe
-                </div>
-            </div>
-
-        </div>
-
-        <p>[Explain why the design changed.]</p>
-
-        <h3>Iteration 02: Preorder Management</h3>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>Before</h3>
-                <p>Unclear restrictions on size changes.</p>
-            </div>
-
-            <div class="card">
-                <h3>After</h3>
-                <p>Sizes lock after the preorder deadline.</p>
-            </div>
-
-        </div>
-
-        <h3>Iteration 03: Reorder Management</h3>
-
-        <div class="image-placeholder">
-            Insert original and revised reorder designs
-        </div>
-
-        <p>[Explain the reasons behind these improvements.]</p>
-
-    </section>
-
-
-    <!-- 07 FINAL SOLUTION -->
-
-    <section id="solution">
-
-        <p class="section-number">07 / FINAL SOLUTION</p>
-
-        <h2>The Final Experience</h2>
-
-        <div class="image-placeholder">
-            Insert final prototype overview
-        </div>
-
-        <h3>Feature 01: Coach Dashboard</h3>
-
-        <div class="image-placeholder">
-            Insert final coach dashboard
-        </div>
-
-        <p>
-            Designed to centralize team uniform management.
-        </p>
-
-        <h3>Feature 02: Size Comparison</h3>
-
-        <div class="image-placeholder">
-            Insert final size comparison interface
-        </div>
-
-        <p>
-            Designed to help players make informed
-            sizing decisions.
-        </p>
-
-        <h3>Feature 03: Reorder Management</h3>
-
-        <div class="image-placeholder">
-            Insert final reorder interface
-        </div>
-
-        <p>
-            Designed to support uniform replacement
-            requests and tracking.
-        </p>
-
-        <h3>Interactive Prototype</h3>
-
-        <p>[Insert your public Figma prototype link.]</p>
-
-        <h3>Product Demonstration</h3>
-
-        <div class="image-placeholder">
-            Insert demonstration video if available
-        </div>
-
-    </section>
-
-
-    <!-- 08 REFLECTION -->
-
-    <section id="reflection">
-
-        <p class="section-number">08 / REFLECT</p>
-
-        <h2>Reflection & Conclusion</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <h3>What I Learned</h3>
-                <p>[Describe your learning experience.]</p>
-            </div>
-
-            <div class="card">
-                <h3>Challenges</h3>
-                <p>[Explain challenges you encountered.]</p>
-            </div>
-
-            <div class="card">
-                <h3>My Contributions</h3>
-                <p>[Summarize your individual work.]</p>
-            </div>
-
-            <div class="card">
-                <h3>Future Improvements</h3>
-                <p>[Explain what you would improve.]</p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-        <h2>Thank You for Reading!</h2>
-
-        <p>BSN Sports | UX/UI Design Case Study</p>
-
-        <p>Fall 2026</p>
-
-    </footer>
+</nav>
+
+
+<div class="case-layout">
+<aside class="case-sidebar" aria-label="Case study contents">
+<div class="desktop-toc"><p class="toc-kicker">BSN SPORTS</p><h2 class="toc-title">Case study</h2><div class="toc-links"><a href="#overview" data-section="overview"><span class="toc-number">01</span><span>Project Overview</span></a>
+<a href="#research" data-section="research"><span class="toc-number">02</span><span>Research &amp; Problem</span></a>
+<a href="#ideation" data-section="ideation"><span class="toc-number">03</span><span>Ideation &amp; Strategy</span></a>
+<a href="#development" data-section="development"><span class="toc-number">04</span><span>Design &amp; Iteration</span></a>
+<a href="#solution" data-section="solution"><span class="toc-number">05</span><span>Final Solution &amp; Reflection</span></a></div><a class="back-top" href="#home">↑ Back to top</a></div>
+<details class="mobile-toc"><summary>Case study sections <span class="current-section">01–05</span></summary><div class="toc-links"><a href="#overview" data-section="overview"><span class="toc-number">01</span><span>Project Overview</span></a>
+<a href="#research" data-section="research"><span class="toc-number">02</span><span>Research &amp; Problem</span></a>
+<a href="#ideation" data-section="ideation"><span class="toc-number">03</span><span>Ideation &amp; Strategy</span></a>
+<a href="#development" data-section="development"><span class="toc-number">04</span><span>Design &amp; Iteration</span></a>
+<a href="#solution" data-section="solution"><span class="toc-number">05</span><span>Final Solution &amp; Reflection</span></a></div><a class="back-top" href="#home">↑ Back to top</a></details>
+</aside><main id="case-content">
+<header class="hero" id="home"><p class="eyebrow">4341 · UX/UI DESIGN · TEAM PROJECT</p>
+<!-- Optional: insert the authorized BSN logo here: <img src="images/bsn-logo.png" alt="BSN Sports logo" style="width:160px"> -->
+<h1>BSN SPORTS</h1><h2>A Better Fit for Every Athlete.</h2><p>Redesigning uniform sizing and ordering for coaches, parents, and players.</p>
+<a class="button-link" href="#solution">Explore the final design →</a><a href="#overview" style="color:var(--deep-pink);font-weight:bold">View the process ↓</a>
+<figure class="case-visual"><div class="photo-frame"><img src="images/final-prototype.png" alt="Final BSN prototype mockup" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Final BSN prototype mockup</strong><span>images/final-prototype.png</span></div></div></figure></header><section id="overview"><p class="section-number">01 / CASE STUDY</p><h2>Project Overview</h2><p>Our team explored a more reliable way to select uniform sizes, manage team orders, and handle fit issues. Our goal was to reduce sizing uncertainty and simplify the ordering process.</p>
+<div class="meta"><div><strong>Project</strong>University team project</div><div><strong>Timeline</strong>Fall 2026</div><div><strong>Tools</strong>Figma, FigJam, Lovable</div></div>
+<div class="grid"><div class="card"><h3>My role</h3><p>[State your role and what you personally led or designed.]</p><h3>My deliverables</h3><p>[List the research, wireframes, flows or prototypes you created or contributed to.]</p></div><div class="card"><h3>Team contributions</h3><p>[Name your teammates and summarize the shared work. Identify work led by others.]</p></div></div><div class="section-pager"><a href="#home">← Project cover</a><a href="#research">Next section →</a></div></section><section id="research"><p class="section-number">02 / CASE STUDY</p><h2>Research &amp; Problem</h2><p>Our research focused on the people involved in the uniform ordering journey. Coach interviews highlighted variations in brand sizing and the use of physical sizing samples.</p>
+<div class="grid"><div class="card"><h3>Coaches</h3><p>Confirm sizes, manage team orders and handle replacements.</p></div><div class="card"><h3>Players</h3><p>Compare sizes and report fit issues.</p></div><div class="card"><h3>Parents</h3><p>Pay for uniforms and confirm payment status.</p></div></div>
+<figure class="case-visual"><div class="photo-frame"><img src="images/research-analysis.png" alt="Research evidence: interview analysis or stakeholder map" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Research evidence: interview analysis or stakeholder map</strong><span>images/research-analysis.png</span></div></div><figcaption>[Briefly explain your research methods, key insight and your contribution.]</figcaption></figure>
+<span class="legacy-anchor" id="problem"></span><h3>The problem</h3><p>Uniform sizes can vary across brands and garment styles. This creates uncertainty when selecting sizes and can lead to replacements and extra work.</p><div class="statement"><span class="eyebrow" style="color:white">How might we?</span><p>Help teams choose the right uniform size and manage orders more easily?</p></div>
+<details class="extra"><summary>More research &amp; POV statements (optional)</summary><figure class="case-visual"><div class="photo-frame"><img src="images/pov-statements.png" alt="Original and evolved POV statements" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Original and evolved POV statements</strong><span>images/pov-statements.png</span></div></div></figure><figure class="case-visual"><div class="photo-frame"><img src="images/stakeholder-map.png" alt="Stakeholder map" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Stakeholder map</strong><span>images/stakeholder-map.png</span></div></div></figure><p>[Add a short explanation of how your POV changed, if relevant.]</p></details><div class="section-pager"><a href="#overview">← Previous section</a><a href="#ideation">Next section →</a></div></section><section id="ideation"><p class="section-number">03 / CASE STUDY</p><h2>Ideation &amp; Strategy</h2><p>We explored ideas for making sizing more reliable and team ordering easier to manage. The concepts included side-by-side size comparison, saved sizing profiles, a coach dashboard, and replacement tracking.</p>
+<figure class="case-visual"><div class="photo-frame"><img src="images/brainstorming.png" alt="Brainstorming board or selected concept sketches" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Brainstorming board or selected concept sketches</strong><span>images/brainstorming.png</span></div></div><figcaption>[Explain which ideas you helped develop and why your team prioritized the selected concepts.]</figcaption></figure>
+<div class="grid"><div class="card"><h3>Size comparison</h3><p>Support informed sizing decisions.</p></div><div class="card"><h3>Coach management</h3><p>Centralize player sizes and order progress.</p></div><div class="card"><h3>Reorder flow</h3><p>Handle fit issues after delivery.</p></div></div><div class="section-pager"><a href="#research">← Previous section</a><a href="#development">Next section →</a></div></section><section id="development"><p class="section-number">04 / CASE STUDY</p><h2>Design &amp; Iteration</h2><p>We translated our selected concepts into user flows and wireframes, then refined the designs based on feedback. The examples below show how the experience evolved.</p>
+<div class="grid"><figure class="case-visual"><div class="photo-frame"><img src="images/user-flows.png" alt="User flow / journey map" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>User flow / journey map</strong><span>images/user-flows.png</span></div></div><figcaption>[Explain the main task and your role.]</figcaption></figure><figure class="case-visual"><div class="photo-frame"><img src="images/coach-wireframe.png" alt="Early coach or player wireframes" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Early coach or player wireframes</strong><span>images/coach-wireframe.png</span></div></div><figcaption>[Explain the purpose of the screens.]</figcaption></figure></div>
+<span class="legacy-anchor" id="testing"></span><h3>Design decisions &amp; feedback</h3><div class="grid"><figure class="case-visual"><div class="photo-frame"><img src="images/before-design.png" alt="Before: early 3D visualization concept" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Before: early 3D visualization concept</strong><span>images/before-design.png</span></div></div></figure><figure class="case-visual"><div class="photo-frame"><img src="images/after-design.png" alt="After: side-by-side sizing comparison" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>After: side-by-side sizing comparison</strong><span>images/after-design.png</span></div></div></figure></div>
+<p>The revised player flow removed the 3D model and retained size comparison to simplify sizing. The coach flow separated editable preorders from locked orders and replacement tracking.</p><p>[Add the actual feedback or test evidence that prompted these changes. Identify what you revised personally.]</p>
+<details class="extra"><summary>Additional wireframes (optional)</summary><figure class="case-visual"><div class="photo-frame"><img src="images/player-wireframe.png" alt="Player wireframes" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Player wireframes</strong><span>images/player-wireframe.png</span></div></div></figure><figure class="case-visual"><div class="photo-frame"><img src="images/parent-wireframe.png" alt="Parent wireframes" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Parent wireframes</strong><span>images/parent-wireframe.png</span></div></div></figure><p>[Describe the additional screens if they help explain the design.]</p></details><div class="section-pager"><a href="#ideation">← Previous section</a><a href="#solution">Next section →</a></div></section><section id="solution"><p class="section-number">05 / CASE STUDY</p><h2>Final Solution &amp; Reflection</h2><p>The proposed experience brings sizing, team ordering and replacement requests into a more organized workflow. The features below illustrate the intended benefits, not measured outcomes.</p><div class="feature"><div><h3>Coach dashboard</h3><p>Review player sizes, manage preorders and track replacement requests.</p><p class="compact-label">[Identify your contribution, if any.]</p></div><figure class="case-visual"><div class="photo-frame"><img src="images/coach-dashboard.png" alt="Coach dashboard — final prototype" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Coach dashboard — final prototype</strong><span>images/coach-dashboard.png</span></div></div></figure></div><div class="feature"><div><h3>Size comparison</h3><p>Compare garment sizes side by side to support more confident selection.</p><p class="compact-label">[Identify your contribution, if any.]</p></div><figure class="case-visual"><div class="photo-frame"><img src="images/size-comparison.png" alt="Size comparison — final prototype" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Size comparison — final prototype</strong><span>images/size-comparison.png</span></div></div></figure></div><div class="feature"><div><h3>Reorder management</h3><p>Report fit problems, review replacement requests and track their progress.</p><p class="compact-label">[Identify your contribution, if any.]</p></div><figure class="case-visual"><div class="photo-frame"><img src="images/reorder-management.png" alt="Reorder management — final prototype" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="photo-empty"><strong>Reorder management — final prototype</strong><span>images/reorder-management.png</span></div></div></figure></div><p><strong>Interactive prototype:</strong> [Insert your public Figma prototype link.]</p><!-- Replace the line above with <a class="button-link" href="YOUR_PUBLIC_FIGMA_URL">View interactive prototype</a> once the URL is ready. -->
+<span id="reflection" class="legacy-anchor"></span><h3>Reflection &amp; next steps</h3><p>[In two or three sentences, explain what you learned, your contribution to the final design and what you would improve.]</p><div class="section-pager"><a href="#development">← Previous section</a><a href="#home">Back to top ↑</a></div></section></main></div><footer><h2>Thank you for reading!</h2><p>BSN Sports · UX/UI Design Case Study · Fall 2026</p><p><a href="photography.html">Photography</a> · <a href="about.html">About Me</a></p></footer>    <script>
+        // Keep the sidebar aligned with the current section.
+        const topNav = document.querySelector('nav');
+        const mobileMenu = document.querySelector('.mobile-toc');
+        const tocLinks = document.querySelectorAll('[data-section]');
+        const caseSections = [...document.querySelectorAll('#case-content > section')];
+        const mobileQuery = window.matchMedia('(max-width: 820px)');
+        function updateOffset() {
+            document.documentElement.style.setProperty('--nav-height', topNav.offsetHeight + 'px');
+            document.documentElement.style.setProperty('--mobile-toc-height', (mobileMenu.querySelector('summary').offsetHeight || 50) + 'px');
+        }
+        function updateActive() {
+            const offset = topNav.offsetHeight + (mobileQuery.matches ? mobileMenu.querySelector('summary').offsetHeight : 0) + 35;
+            let current = null;
+            for (const section of caseSections) {
+                if (section.getBoundingClientRect().top <= offset) current = section.id;
+            }
+            tocLinks.forEach(link => {
+                if (link.dataset.section === current) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+            const number = caseSections.findIndex(section => section.id === current) + 1;
+            mobileMenu.querySelector('.current-section').textContent = number ? `0${number} / 05` : '01–05';
+        }
+        tocLinks.forEach(link => link.addEventListener('click', () => { mobileMenu.open = false; }));
+        mobileMenu.querySelector('.back-top').addEventListener('click', () => { mobileMenu.open = false; });
+        window.addEventListener('scroll', updateActive, {passive: true});
+        window.addEventListener('resize', () => { updateOffset(); updateActive(); });
+        if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(topNav);
+        updateOffset(); updateActive();
+    </script>
 
 </body>
 </html>
