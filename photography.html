@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photography | My Portfolio</title>
+    <style>
+
+        /* WEBSITE COLORS — dusty rose and soft pink */
+
+        :root {
+            --pink: #AA547B;
+            --deep-pink: #73354F;
+            --pink-border: #E3C5D3;
+            --pink-light: #F8EFF3;
+            --black: #30252C;
+            --white: #FFFFFF;
+            --gray: #F2E7EC;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 120px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION MENU */
+
+        nav {
+            background: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--pink-border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--deep-pink);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: var(--pink);
+            color: white;
+            padding: 90px 8%;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 65px);
+            margin: 0;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+        }
+
+        /* CASE STUDY SECTIONS */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        section:nth-of-type(even) {
+            background: var(--gray);
+        }
+
+        .section-number {
+            color: var(--deep-pink);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 36px;
+            line-height: 1.2;
+        }
+
+        /* CONTENT CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--pink-border);
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        /* IMAGE PLACEHOLDERS */
+
+        .image-placeholder {
+            background: var(--pink-light);
+            color: var(--deep-pink);
+            border: 2px dashed #C99BB0;
+            min-height: 230px;
+            padding: 30px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* PROBLEM STATEMENT */
+
+        .statement {
+            background: var(--pink);
+            color: white;
+            padding: 35px;
+            border-radius: 8px;
+            font-size: 24px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--deep-pink);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 40px 20px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            nav {
+                gap: 10px;
+                padding: 12px;
+            }
+        }
+
+    
+        /* Shared portfolio navigation and additional pages */
+        nav { display: block; padding: 0 8%; }
+        .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+        .site-brand { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--deep-pink); }
+        .page-links, .section-links { display: flex; align-items: center; gap: 20px; }
+        .page-links { flex-wrap: wrap; gap: 8px 22px; }
+        .page-links a { font-weight: 600; padding: 3px 0; border-bottom: 2px solid transparent; }
+        .page-links a[aria-current="page"] { color: var(--deep-pink); border-bottom-color: var(--pink); }
+        .section-links { border-top: 1px solid var(--pink-border); overflow-x: auto; white-space: nowrap; padding: 11px 0; gap: 18px; }
+        .section-links a { font-size: 13px; }
+        a:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 3px; }
+        .page-hero { background: var(--gray); color: var(--deep-pink); padding: 75px 8%; }
+        .page-hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.1; margin: 12px 0 20px; }
+        .eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; }
+        .page-hero p { max-width: 650px; }
+        .collection h2 { margin: 8px 0 14px; }
+        .collection > p { max-width: 740px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 24px; margin-top: 28px; }
+        figure { margin: 0; min-width: 0; }
+        .photo-frame { background: var(--pink-light); border-radius: 12px; overflow: hidden; }
+        .photo-frame img { display: block; width: 100%; height: auto; }
+        .photo-frame img[hidden], .photo-empty[hidden] { display: none; }
+        .photo-empty { min-height: 210px; aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed #C99BB0; border-radius: 12px; padding: 16px; text-align: center; color: var(--deep-pink); }
+        .photo-empty span { font-size: 12px; overflow-wrap: anywhere; }
+        figcaption { padding: 10px 2px; font-size: 14px; color: var(--deep-pink); }
+        .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+        .tags span { border: 1px solid var(--pink-border); background: white; border-radius: 30px; padding: 5px 13px; font-size: 13px; color: var(--deep-pink); }
+        .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; }
+        .portrait .photo-empty { aspect-ratio: 4/5; }
+        .about-grid h2 { margin-top: 0; }
+        .button-link { display: inline-block; background: var(--deep-pink); color: white; text-decoration: none; padding: 12px 22px; border-radius: 7px; margin: 8px 8px 0 0; }
+        footer a { color: white; text-underline-offset: 4px; }
+        @media (max-width: 600px) {
+            nav { padding: 0 16px; }
+            .site-nav { align-items: flex-start; flex-direction: column; gap: 5px; padding: 10px 0; }
+            .page-links { gap: 8px 18px; }
+            .section-links { padding: 8px 0; }
+            html { scroll-padding-top: 145px; }
+            .page-hero { padding: 48px 20px; }
+            .about-grid { grid-template-columns: 1fr; gap: 25px; }
+        }
+
+    </style>
+</head>
+<body>
+    <nav aria-label="Portfolio navigation">
+        <div class="site-nav">
+            <a class="site-brand" href="index.html">MY PORTFOLIO</a>
+            <div class="page-links">
+            <a href="index.html">BSN Case Study</a>
+            <a href="photography.html" aria-current="page">Photography</a>
+            <a href="about.html">About Me</a>
+            </div>
+        </div>
+    </nav>
+    <header class="page-hero">
+        <p class="eyebrow">Selected creative work</p>
+        <h1>Through My Lens</h1>
+        <p>Exploring imagination, light, movement and visual storytelling through photography.</p>
+    </header>
+    <main>
+        <section class="collection" id="childhood">
+            <p class="section-number">COLLECTION 01</p>
+            <h2>Childhood &amp; Imagination</h2>
+            <p>A photographic exploration of childhood wonder, blending everyday objects with imaginative fantasy through digital compositing.</p>
+            <div class="tags"><span>Digital photography</span><span>Photoshop</span><span>Visual storytelling</span></div>
+            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
+            <div class="gallery">
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-1.jpg" alt="Fantasy composite 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-1.jpg</span></div>
+                    </div><figcaption>Fantasy composite 1</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-2.jpg" alt="Fantasy composite 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-2.jpg</span></div>
+                    </div><figcaption>Fantasy composite 2</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-3.jpg" alt="Fantasy composite 3" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-3.jpg</span></div>
+                    </div><figcaption>Fantasy composite 3</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-4.jpg" alt="Fantasy composite 4" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-4.jpg</span></div>
+                    </div><figcaption>Fantasy composite 4</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-5.jpg" alt="Fantasy composite 5" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-5.jpg</span></div>
+                    </div><figcaption>Fantasy composite 5</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/childhood-6.jpg" alt="Fantasy composite 6" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/childhood-6.jpg</span></div>
+                    </div><figcaption>Fantasy composite 6</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="collection" id="movement">
+            <p class="section-number">COLLECTION 02</p>
+            <h2>Color &amp; Movement</h2>
+            <p>An exploration of light, color and motion using slow shutter speeds and experimental photography.</p>
+            <div class="tags"><span>Slow shutter</span><span>Light painting</span><span>Composition</span></div>
+            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
+            <div class="gallery">
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/movement-1.jpg" alt="Color and movement 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/movement-1.jpg</span></div>
+                    </div><figcaption>Color and movement 1</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/movement-2.jpg" alt="Color and movement 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/movement-2.jpg</span></div>
+                    </div><figcaption>Color and movement 2</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/movement-3.jpg" alt="Color and movement 3" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/movement-3.jpg</span></div>
+                    </div><figcaption>Color and movement 3</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/movement-4.jpg" alt="Color and movement 4" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/movement-4.jpg</span></div>
+                    </div><figcaption>Color and movement 4</figcaption>
+                </figure>
+            </div>
+        </section>
+        <section class="collection" id="collage">
+            <p class="section-number">COLLECTION 03</p>
+            <h2>Photographic Collage</h2>
+            <p>An exploration of image juxtaposition and layering, inspired by photographic collage.</p>
+            <div class="tags"><span>Image layering</span><span>Photoshop</span><span>Composition</span></div>
+            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
+            <div class="gallery">
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/collage-1.jpg" alt="Photographic collage 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/collage-1.jpg</span></div>
+                    </div><figcaption>Photographic collage 1</figcaption>
+                </figure>
+                <figure>
+                    <div class="photo-frame">
+                        <img src="images/collage-2.jpg" alt="Photographic collage 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                        <div class="photo-empty">Your photograph<span>images/collage-2.jpg</span></div>
+                    </div><figcaption>Photographic collage 2</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <h2>Thank you for exploring my work!</h2>
+        <p>UX/UI Design &amp; Photography</p>
+        <p><a href="index.html">BSN Case Study</a> &nbsp;·&nbsp; <a href="photography.html">Photography</a> &nbsp;·&nbsp; <a href="about.html">About Me</a></p>
+    </footer>
+</body>
+</html>
