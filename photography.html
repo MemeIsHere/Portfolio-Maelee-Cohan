@@ -6,7 +6,7 @@
     <title>Photography | My Portfolio</title>
     <style>
 
-        /* WEBSITE COLORS — dusty rose and soft pink */
+        /* WEBSITE COLORS — warm cream, dusty rose and soft pink */
 
         :root {
             --pink: #AA547B;
@@ -15,7 +15,9 @@
             --pink-light: #F8EFF3;
             --black: #30252C;
             --white: #FFFFFF;
-            --gray: #F2E7EC;
+            --cream: #FFF9F1;
+            --cream-soft: #FFF4E6;
+            --gray: #FFF4E6;
         }
 
         * {
@@ -31,14 +33,14 @@
             margin: 0;
             font-family: Arial, sans-serif;
             color: var(--black);
-            background: var(--white);
+            background: var(--cream);
             line-height: 1.7;
         }
 
         /* NAVIGATION MENU */
 
         nav {
-            background: white;
+            background: var(--cream);
             padding: 20px;
             position: sticky;
             top: 0;
@@ -108,7 +110,7 @@
         }
 
         .card {
-            background: white;
+            background: #FFFDF9;
             border: 1px solid var(--pink-border);
             padding: 25px;
             border-radius: 8px;
@@ -182,7 +184,7 @@
         .section-links { border-top: 1px solid var(--pink-border); overflow-x: auto; white-space: nowrap; padding: 11px 0; gap: 18px; }
         .section-links a { font-size: 13px; }
         a:focus-visible { outline: 2px solid var(--deep-pink); outline-offset: 3px; }
-        .page-hero { background: var(--gray); color: var(--deep-pink); padding: 75px 8%; }
+        .page-hero { background: linear-gradient(180deg, var(--cream-soft) 0%, var(--cream) 100%); color: var(--deep-pink); padding: 75px 8%; }
         .page-hero h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.1; margin: 12px 0 20px; }
         .eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: bold; text-transform: uppercase; }
         .page-hero p { max-width: 650px; }
@@ -197,7 +199,7 @@
         .photo-empty span { font-size: 12px; overflow-wrap: anywhere; }
         figcaption { padding: 10px 2px; font-size: 14px; color: var(--deep-pink); }
         .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
-        .tags span { border: 1px solid var(--pink-border); background: white; border-radius: 30px; padding: 5px 13px; font-size: 13px; color: var(--deep-pink); }
+        .tags span { border: 1px solid var(--pink-border); background: #FFFDF9; border-radius: 30px; padding: 5px 13px; font-size: 13px; color: var(--deep-pink); }
         .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; }
         .portrait .photo-empty { aspect-ratio: 4/5; }
         .about-grid h2 { margin-top: 0; }
