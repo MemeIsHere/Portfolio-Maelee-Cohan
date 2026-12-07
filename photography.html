@@ -6,7 +6,8 @@
     <title>Maelee Cohan|Portfolio</title>
     <style>
 
- 
+        /* WEBSITE COLORS — dusty rose and soft pink */
+
         :root {
             --pink: #AA547B;
             --deep-pink: #73354F;
@@ -34,7 +35,8 @@
             line-height: 1.7;
         }
 
- 
+        /* NAVIGATION MENU */
+
         nav {
             background: white;
             padding: 20px;
@@ -58,7 +60,8 @@
             color: var(--deep-pink);
         }
 
- 
+        /* HERO SECTION */
+
         .hero {
             background: var(--pink);
             color: white;
@@ -74,7 +77,8 @@
             font-size: 30px;
         }
 
- 
+        /* CASE STUDY SECTIONS */
+
         section {
             padding: 70px 8%;
         }
@@ -94,7 +98,8 @@
             line-height: 1.2;
         }
 
- 
+        /* CONTENT CARDS */
+
         .grid {
             display: grid;
             grid-template-columns:
@@ -109,7 +114,8 @@
             border-radius: 8px;
         }
 
- 
+        /* IMAGE PLACEHOLDERS */
+
         .image-placeholder {
             background: var(--pink-light);
             color: var(--deep-pink);
@@ -130,7 +136,8 @@
             border-radius: 8px;
         }
 
- 
+        /* PROBLEM STATEMENT */
+
         .statement {
             background: var(--pink);
             color: white;
@@ -139,7 +146,8 @@
             font-size: 24px;
         }
 
- 
+        /* FOOTER */
+
         footer {
             background: var(--deep-pink);
             color: white;
@@ -163,7 +171,8 @@
         }
 
     
-         nav { display: block; padding: 0 8%; }
+        /* Shared portfolio navigation and additional pages */
+        nav { display: block; padding: 0 8%; }
         .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
         .site-brand { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--deep-pink); }
         .page-links, .section-links { display: flex; align-items: center; gap: 20px; }
@@ -204,11 +213,13 @@
             .about-grid { grid-template-columns: 1fr; gap: 25px; }
         }
 
+        /* Showcase the single dark fantasy photograph without cropping. */
         .single-photo { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin-left: auto; margin-right: auto; }
 
 
-         .collection .photo-frame img:not([hidden]) { cursor: zoom-in; }
-        .collection .photo-frame img:focus-visible {
+        /* Click-to-enlarge viewer for both photography collections */
+        main .photo-frame img:not([hidden]) { cursor: zoom-in; }
+        main .photo-frame img:focus-visible {
             outline: 3px solid var(--deep-pink);
             outline-offset: -4px;
         }
@@ -252,7 +263,7 @@
 <body>
     <nav aria-label="Portfolio navigation">
         <div class="site-nav">
-            <a class="site-brand" href="index.html">MAELEE COHAN'S PORTFOLIO</a>
+            <a class="site-brand" href="index.html">MY PORTFOLIO</a>
             <div class="page-links">
             <a href="index.html">BSN Case Study</a>
             <a href="photography.html" aria-current="page">Photography</a>
@@ -261,77 +272,82 @@
         </div>
     </nav>
     <header class="page-hero">
-        <p class="eyebrow">My Creative Work</p>
-        <h1>My Photography Collections </h1>
-        <p>In my photography, I concentrate on altered photography that obtains fantasy and realistic elements into my images. In my work, I use photography, props, digital art, and photoshop skills to create strong narratives, emotions, and characters. My goal is to use my skills to convey imagination into my pictures to create magical yet practical settings and scenarios for my audience. </p>
+        <p class="eyebrow">Selected creative work</p>
+        <h1>Through My Lens</h1>
+        <p>Exploring childhood wonder, dark fantasy and visual storytelling through photography.</p>
     </header>
     <main>
         <section class="collection" id="childhood">
             <p class="section-number">COLLECTION 01</p>
-            <h2>Children's Book</h2>
-            <p>In my "Children's Book" collection, I wanted to blend fantasy with reality by using a doll as a subject to tell a narrative of her being gifted with a magical bracelet and testing out its ability as she interacts with objects that will come to life. Household objects, and digital art are used to not only express emotions and comedy into my work, but also reveal a story in each image transitioning step-by-step like it would be in a children's illustrated book. Throughout the narrative, the main character continues to experiment her bracelet abilities and interacts with a variety of objects, settings, and fantasy characters, before she writes down her results on her checklist. </p>
-            <div class="tags"><span>Digital Photography</span><span>Photoshop</span><span>Storytelling</span></div>
-            <p class="photo-zoom-hint">(Click on any of the photograph to view it in a larger size.)</p>
+            <h2>Childhood &amp; Imagination</h2>
+            <p>A photographic exploration of childhood wonder, blending everyday objects with imaginative fantasy through digital compositing.</p>
+            <div class="tags"><span>Digital photography</span><span>Photoshop</span><span>Visual storytelling</span></div>
+            <p class="photo-zoom-hint">Click any photograph to view it in a larger size.</p>
+            <!-- Replace captions with your actual photograph titles. Upload matching filenames to the images folder. -->
             <div class="gallery">
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-1.jpg" alt="Fantasy composite 1" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-1.jpg</span></div>
-                    </div><figcaption>Image 1</figcaption>
+                    </div><figcaption>Fantasy composite 1</figcaption>
                 </figure>
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-2.jpg" alt="Fantasy composite 2" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-2.jpg</span></div>
-                    </div><figcaption> Image 2</figcaption>
+                    </div><figcaption>Fantasy composite 2</figcaption>
                 </figure>
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-3.jpg" alt="Fantasy composite 3" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-3.jpg</span></div>
-                    </div><figcaption>Image 3</figcaption>
+                    </div><figcaption>Fantasy composite 3</figcaption>
                 </figure>
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-4.jpg" alt="Fantasy composite 4" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-4.jpg</span></div>
-                    </div><figcaption>Image 4</figcaption>
+                    </div><figcaption>Fantasy composite 4</figcaption>
                 </figure>
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-5.jpg" alt="Fantasy composite 5" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-5.jpg</span></div>
-                    </div><figcaption>Image 5</figcaption>
+                    </div><figcaption>Fantasy composite 5</figcaption>
                 </figure>
                 <figure>
                     <div class="photo-frame">
                         <img src="images/childhood-6.jpg" alt="Fantasy composite 6" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your photograph<span>images/childhood-6.jpg</span></div>
-                    </div><figcaption>Image 6</figcaption>
+                    </div><figcaption>Fantasy composite 6</figcaption>
                 </figure>
             </div>
         </section>
         <section class="collection" id="dark-fantasy">
             <p class="section-number">COLLECTION 02</p>
-            <h2>Fantasy &amp; Dream</h2>
-            <p>In my Fantasy & Dream Collection, I wanted to tell a narrative through toys, art, and imagination to create a that's too scene. Despite the subjects of two dragons being in my scene, the main focus is on the black one named Toothless as the focal point emphasizes on him because of the depth of field blurring around him. This blur is used to create a dreamy mood in my image as the narrative of dragons are going on a date due to the characters being recognized as a married couple from a popular film franchise "How to Train Your Dragon”. The setting is placed during night at a picnic table in a fantasy world. Objects like the lego set and soft blue scarf and my digital art such as background, fairies, and airbrushing are used to help create a glowing fantasy environment and enhance the romantic mood between two characters.  </p>
-            <div class="tags"><span>Digital Art</span><span>Photography</span><span> Storytelling</span></div>
-            <p class="photo-zoom-hint">(Click on the photograph to view it in a larger size.)</p>
+            <h2>Dark Fantasy</h2>
+            <p>An exploration of the mysterious side of imagination, bringing together fantasy, atmosphere and visual storytelling.</p>
+            <div class="tags"><span>Dark fantasy</span><span>Photography</span><span>Visual storytelling</span></div>
+            <p class="photo-zoom-hint">Click the photograph to view it in a larger size.</p>
+            <!-- Upload your photograph to images/dark-fantasy.jpg and edit the caption as desired. -->
             <div class="gallery single-photo">
                 <figure>
                     <div class="photo-frame">
                         <img src="images/dark-fantasy.jpg" alt="Dark fantasy artwork" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
                         <div class="photo-empty">Your dark fantasy photograph<span>images/dark-fantasy.jpg</span></div>
+                    </div><figcaption>Dark Fantasy</figcaption>
                 </figure>
             </div>
         </section>
     </main>
     <footer>
+        <h2>Thank you for exploring my work!</h2>
         <p>UX/UI Design &amp; Photography</p>
         <p><a href="index.html">BSN Case Study</a> &nbsp;·&nbsp; <a href="photography.html">Photography</a> &nbsp;·&nbsp; <a href="about.html">About Me</a></p>
     </footer>
 
-     <dialog id="photo-viewer" aria-label="Enlarged photograph">
+    <!-- Enlarged photograph viewer -->
+    <dialog id="photo-viewer" aria-label="Enlarged photograph">
         <div class="viewer-toolbar">
             <button type="button" class="viewer-close" autofocus aria-label="Close enlarged photograph">Close &times;</button>
         </div>
@@ -351,12 +367,12 @@
             lastPhoto = photo;
             viewerImage.src = photo.currentSrc || photo.src;
             viewerImage.alt = photo.alt;
-            viewerCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+            viewerCaption.textContent = photo.closest('figure')?.querySelector('figcaption')?.textContent || photo.alt || '';
             viewer.showModal();
             document.body.classList.add('viewer-open');
         }
 
-        document.querySelectorAll('.collection .photo-frame img').forEach(photo => {
+        document.querySelectorAll('main .photo-frame img').forEach(photo => {
             photo.tabIndex = 0;
             photo.setAttribute('role', 'button');
             photo.setAttribute('aria-label', 'Enlarge ' + photo.alt);
