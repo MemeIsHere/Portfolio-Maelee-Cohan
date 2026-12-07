@@ -207,11 +207,12 @@
         .single-photo { grid-template-columns: minmax(0, 1fr); max-width: 800px; margin-left: auto; margin-right: auto; }
 
 
-         .collection .photo-frame img:not([hidden]) { cursor: zoom-in; }
-        .collection .photo-frame img:focus-visible {
-            outline: 3px solid var(--deep-pink);
-            outline-offset: -4px;
-        }
+       main .photo-frame img:not([hidden]) { cursor: zoom-in; }
+
+main .photo-frame img:focus-visible {
+    outline: 3px solid var(--deep-pink);
+    outline-offset: -4px;
+}
         .photo-zoom-hint { color: var(--deep-pink); font-size: 14px; }
         #photo-viewer {
             width: min(850px, calc(100% - 28px));
@@ -263,7 +264,7 @@
     <header class="page-hero">
         <p class="eyebrow">My Creative Work</p>
         <h1>My Photography Collections </h1>
-        <p>In my photography, I concentrate on altered photography that obtains fantasy and realistic elements into my images. In my work, I use photography, props, digital art, and photoshop skills to create strong narratives, emotions, and characters. My goal is to use my skills to convey imagination into my pictures to create magical yet practical settings and scenarios for my audience. </p>
+        <p>In my photography, I concentrate on altered photography that obtains fantasy and realistic elements into my images. In my work, I use photography, props, digital art, and photoshop skills to create strong narratives, emotions, and characters. My goal is to use my skills to convey imagination into my pictures to create magical yet practical settings and scenarios for my audience.</p>
     </header>
     <main>
         <section class="collection" id="childhood">
@@ -351,12 +352,12 @@
             lastPhoto = photo;
             viewerImage.src = photo.currentSrc || photo.src;
             viewerImage.alt = photo.alt;
-            viewerCaption.textContent = photo.closest('figure').querySelector('figcaption').textContent;
+            viewerCaption.textContent = photo.closest('figure')?.querySelector('figcaption')?.textContent || photo.alt || '';
             viewer.showModal();
             document.body.classList.add('viewer-open');
         }
 
-        document.querySelectorAll('.collection .photo-frame img').forEach(photo => {
+        document.querySelectorAll('main .photo-frame img').forEach(photo => {
             photo.tabIndex = 0;
             photo.setAttribute('role', 'button');
             photo.setAttribute('aria-label', 'Enlarge ' + photo.alt);
